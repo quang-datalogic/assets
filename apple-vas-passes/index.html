@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Datalogic — Apple Wallet VAS Test Passes</title>
+  <link rel="icon" type="image/png" href="datalogic_logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -68,6 +69,14 @@
       align-items: center;
       gap: 8px;
       color: var(--accent);
+    }
+
+    .brand-logo {
+      display: block;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: contain;
     }
 
     .brand-name {
@@ -422,7 +431,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4Z"/></svg>
+        <img class="brand-logo" src="datalogic_logo.png" alt="Datalogic" width="24" height="24">
         <span class="brand-name">Datalogic</span>
         <span class="brand-divider" aria-hidden="true">/</span>
         <span class="brand-context">Apple Wallet VAS</span>
