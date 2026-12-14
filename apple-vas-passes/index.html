@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datalogic Apple VAS QA Passes</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f3f5fa; color: #111827; margin: 0; padding: 20px; }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .header { background: #002596; color: #fff; padding: 20px 24px; border-radius: 12px; margin-bottom: 20px; }
+    .header code { color: #ffcc00; word-break: break-all; }
+    .base-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+    .base-bar input { flex: 1; min-width: 240px; padding: 8px 10px; border-radius: 8px; border: none; font-size: 14px; }
+    .base-bar button { background: #ffcc00; color: #001b6b; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+    .featured { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-top: 4px solid #002596; display: flex; flex-direction: column; }
+    .card.bundle { border-top-color: #ffcc00; background: #fffdf5; }
+    .row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .row-top h2 { font-size: 16px; margin: 0; }
+    .badge { background: #ffcc00; color: #001b6b; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+    p { font-size: 13px; margin: 6px 0; word-break: break-word; }
+    .qr-box { text-align: center; padding: 10px 0; }
+    .qr-box img { border-radius: 8px; border: 1px solid #e5e7eb; background: #fff; }
+    .url-line { font-size: 12px; text-align: center; }
+    .url-line a { color: #002596; text-decoration: none; }
+    .btn { display: block; text-align: center; background: #000; color: #fff; text-decoration: none; padding: 10px 12px; border-radius: 8px; font-weight: 600; margin-top: auto; }
+    .tip { background: #fef3c7; color: #78350f; border: 1px solid #f59e0b; border-radius: 10px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>Datalogic Apple VAS QA Passes (QR Onboarding)</h1>
+      <p><strong>Pass Type ID:</strong> <code>pass.com.datalogic.vas.test</code></p>
+      <p><strong>Team ID:</strong> <code>TSF44X8Z89</code></p>
+      <p><strong>Merchant ID (SHA-256):</strong> <code>3EB6B88A92200293875E8DCF28931166ACFA0F0B49A6CFFF427E4795229CE1D3</code></p>
+      <div class="base-bar">
+        <label for="baseUrlInput"><strong>Base URL:</strong></label>
+        <input id="baseUrlInput" type="text" value="https://quang-datalogic.github.io/assets/apple-vas-passes" />
+        <button type="button" onclick="updateAllQr()">Update QR</button>
+      </div>
+    </div>
+
+    <div class="tip">
+      <strong>Tip (iOS Safari):</strong> Neu Safari tai file <code>.pkpass</code> / <code>.pkpasses</code> thay vi mo thang Apple Wallet (do static host khong gui header <code>application/vnd.apple.pkpass</code>), hay bam vao bieu tuong <strong>Downloads (mui ten xuong)</strong> tren thanh Safari va cham vao file vua tai de mo Apple Wallet.
+    </div>
+
+    <div class="featured">
+      <div class="card bundle">
+        <div class="row-top">
+          <h2>All-in-One Bundle (8 Passes)</h2>
+          <span class="badge">iOS 15+ .pkpasses</span>
+        </div>
+        <p>Quet bang Camera iPhone de cai tat ca 8 the cung luc.</p>
+        <div class="qr-box">
+          <img class="qr-img" data-file="all_passes.pkpasses" data-size="200" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&amp;data=https%3A%2F%2Fquang-datalogic.github.io%2Fassets%2Fapple-vas-passes%2Fall_passes.pkpasses" alt="QR all_passes.pkpasses" width="200" height="200">
+        </div>
+        <p class="url-line"><a class="pass-link" data-file="all_passes.pkpasses" href="all_passes.pkpasses">https://quang-datalogic.github.io/assets/apple-vas-passes/all_passes.pkpasses</a></p>
+        <a class="btn" href="all_passes.pkpasses">Add All 8 Passes (.pkpasses)</a>
+      </div>
+
+      <div class="card bundle">
+        <div class="row-top">
+          <h2>Open Dashboard on iPhone</h2>
+          <span class="badge">LAN Safari</span>
+        </div>
+        <p>Quet de mo trang nay tren Safari iPhone va chon tung the.</p>
+        <div class="qr-box">
+          <img class="qr-img" data-file="" data-size="200" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&amp;data=https%3A%2F%2Fquang-datalogic.github.io%2Fassets%2Fapple-vas-passes%2F" alt="QR Dashboard" width="200" height="200">
+        </div>
+        <p class="url-line"><a class="pass-link" data-file="" href="./">https://quang-datalogic.github.io/assets/apple-vas-passes/</a></p>
+        <a class="btn" href="./">Reload Dashboard</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      
+            <div class="card">
+              <div class="row-top">
+                <h2>Loyalty Card</h2>
+                <span class="badge">storeCard</span>
+              </div>
+              <p><strong>Smart Tap ref:</strong> <code>0x03 (NDEF &#x27;ly&#x27;)</code></p>
+              <p><strong>Serial:</strong> <code>dl-vas-loyalty-003</code></p>
+              <p><strong>NFC Message:</strong> <code>PAYLOAD_LOYALTY_0x03</code></p>
+              <div class="qr-box">
+                <img class="qr-img" data-file="01_loyalty.pkpass" data-size="180" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;data=https%3A%2F%2Fquang-datalogic.github.io%2Fassets%2Fapple-vas-passes%2F01_loyalty.pkpass" alt="QR 01_loyalty.pkpass" width="180" height="180">
+              </div>
+              <p class="url-line"><a class="pass-link" data-file="01_loyalty.pkpass" href="01_loyalty.pkpass">https://quang-datalogic.github.io/assets/apple-vas-passes/01_loyalty.pkpass</a></p>
+              <a class="btn" href="01_loyalty.pkpass">Add 01_loyalty.pkpass to Apple Wallet</a>
+            </div>
+            <div class="card">
+              <div class="row-top">
+                <h2>Offer / Coupon</h2>
+                <span class="badge">coupon</span>
+              </div>
+              <p><strong>Smart Tap ref:</strong> <code>0x04 (NDEF &#x27;of&#x27;)</code></p>
+              <p><strong>Serial:</strong> <code>dl-vas-offer-004</code></p>
+              <p><strong>NFC Message:</strong> <code>PAYLOAD_OFFER_0x04</code></p>
+              <div class="qr-box">
+                <img class="qr-img" data-file="02_offer.pkpass" data-size="180" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;data=https%3A%2F%2Fquang-datalogic.github.io%2Fassets%2Fapple-vas-passes%2F02_offer.pkpass" alt="QR 02_offer.pkpass" width="180" height="180">
+              </div>
+              <p class="url-line"><a class="pass-link" data-file="02_offer.pkpass" href="02_offer.pkpass">https://quang-datalogic.github.io/assets/apple-vas-passes/02_offer.pkpass</a></p>
+              <a class="btn" href="02_offer.pkpass">Add 02_offer.pkpass to Apple Wallet</a>
+            </div>
+            <div class="card">
+              <div class="row-top">
+                <h2>Gift Card</h2>
+                <span class="badge">storeCard</span>
+              </div>
+              <p><strong>Smart Tap ref:</strong> <code>0x05 (NDEF &#x27;gc&#x27;)</code></p>
+              <p><strong>Serial:</strong> <code>dl-vas-giftcard-005</code></p>
+              <p><strong>NFC Message:</strong> <code>PAYLOAD_GIFTCARD_0x05</code></p>
+              <div class="qr-box">
+                <img class="qr-img" data-file="03_giftcard.pkpass" data-size="180" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;data=https%3A%2F%2Fquang-datalogic.github.io%2Fassets%2Fapple-vas-passes%2F03_giftcard.pkpass" alt="QR 03_giftcard.pkpass" width="180" height="180">
+              </div>
+              <p class="url-line"><a class="pass-link" data-file="03_giftcard.pkpass" href="03_giftcard.pkpass">https://quang-datalogic.github.io/assets/apple-vas-passes/03_giftcard.pkpass</a></p>
+              <a class="btn" href="03_giftcard.pkpass">Add 03_giftcard.pkpass to Apple Wallet</a>
+            </div>
+            <div class="card">
+              <div class="row-top">
+                <h2>Private Label Store Card</h2>
+                <span class="badge">generic</span>
+              </div>
+              <p><strong>Smart Tap ref:</strong> <code>0x06 (NDEF &#x27;pl&#x27;)</code></p>
+              <p><strong>Serial:</strong> <code>dl-vas-plc-006</code></p>
+              <p><strong>NFC Message:</strong> <code>PAYLOAD_PLC_0x06_PAN_1234567890123456</code></p>
+              <div class="qr-box">
+                <img class="qr-img" data-file="04_private_label.pkpass" data-size="180" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;data=https%3A%2F%2Fquang-datalogic.github.io%2Fassets%2Fapple-vas-passes%2F04_private_label.pkpass" alt="QR 04_private_label.pkpass" width="180" height="180">
+              </div>
+              <p class="url-line"><a class="pass-link" data-file="04_private_label.pkpass" href="04_private_label.pkpass">https://quang-datalogic.github.io/assets/apple-vas-passes/04_private_label.pkpass</a></p>
+              <a class="btn" href="04_private_label.pkpass">Add 04_private_label.pkpass to Apple Wallet</a>
+            </div>
+            <div class="card">
+              <div class="row-top">
+                <h2>Event Ticket</h2>
+                <span class="badge">eventTicket</span>
+              </div>
+              <p><strong>Smart Tap ref:</strong> <code>0x07 (NDEF &#x27;et&#x27;)</code></p>
+              <p><strong>Serial:</strong> <code>dl-vas-event-007</code></p>
+              <p><strong>NFC Message:</strong> <code>PAYLOAD_EVENT_0x07</code></p>
+              <div class="qr-box">
+                <img class="qr-img" data-file="05_event_ticket.pkpass" data-size="180" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;data=https%3A%2F%2Fquang-datalogic.github.io%2Fassets%2Fapple-vas-passes%2F05_event_ticket.pkpass" alt="QR 05_event_ticket.pkpass" width="180" height="180">
+              </div>
+              <p class="url-line"><a class="pass-link" data-file="05_event_ticket.pkpass" href="05_event_ticket.pkpass">https://quang-datalogic.github.io/assets/apple-vas-passes/05_event_ticket.pkpass</a></p>
+              <a class="btn" href="05_event_ticket.pkpass">Add 05_event_ticket.pkpass to Apple Wallet</a>
+            </div>
+            <div class="card">
+              <div class="row-top">
+                <h2>Boarding Pass (Flight)</h2>
+                <span class="badge">boardingPass</span>
+              </div>
+              <p><strong>Smart Tap ref:</strong> <code>0x08 (NDEF &#x27;fl&#x27;)</code></p>
+              <p><strong>Serial:</strong> <code>dl-vas-flight-008</code></p>
+              <p><strong>NFC Message:</strong> <code>PAYLOAD_FLIGHT_0x08</code></p>
+              <div class="qr-box">
+                <img class="qr-img" data-file="06_boarding_pass.pkpass" data-size="180" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;data=https%3A%2F%2Fquang-datalogic.github.io%2Fassets%2Fapple-vas-passes%2F06_boarding_pass.pkpass" alt="QR 06_boarding_pass.pkpass" width="180" height="180">
+              </div>
+              <p class="url-line"><a class="pass-link" data-file="06_boarding_pass.pkpass" href="06_boarding_pass.pkpass">https://quang-datalogic.github.io/assets/apple-vas-passes/06_boarding_pass.pkpass</a></p>
+              <a class="btn" href="06_boarding_pass.pkpass">Add 06_boarding_pass.pkpass to Apple Wallet</a>
+            </div>
+            <div class="card">
+              <div class="row-top">
+                <h2>Transit Pass</h2>
+                <span class="badge">boardingPass</span>
+              </div>
+              <p><strong>Smart Tap ref:</strong> <code>0x09 (NDEF &#x27;tr&#x27;)</code></p>
+              <p><strong>Serial:</strong> <code>dl-vas-transit-009</code></p>
+              <p><strong>NFC Message:</strong> <code>PAYLOAD_TRANSIT_0x09</code></p>
+              <div class="qr-box">
+                <img class="qr-img" data-file="07_transit_pass.pkpass" data-size="180" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;data=https%3A%2F%2Fquang-datalogic.github.io%2Fassets%2Fapple-vas-passes%2F07_transit_pass.pkpass" alt="QR 07_transit_pass.pkpass" width="180" height="180">
+              </div>
+              <p class="url-line"><a class="pass-link" data-file="07_transit_pass.pkpass" href="07_transit_pass.pkpass">https://quang-datalogic.github.io/assets/apple-vas-passes/07_transit_pass.pkpass</a></p>
+              <a class="btn" href="07_transit_pass.pkpass">Add 07_transit_pass.pkpass to Apple Wallet</a>
+            </div>
+            <div class="card">
+              <div class="row-top">
+                <h2>Access Pass / Facility Badge</h2>
+                <span class="badge">generic</span>
+              </div>
+              <p><strong>Smart Tap ref:</strong> <code>0x12 (NDEF &#x27;gr&#x27;)</code></p>
+              <p><strong>Serial:</strong> <code>dl-vas-access-012</code></p>
+              <p><strong>NFC Message:</strong> <code>PAYLOAD_ACCESS_0x12</code></p>
+              <div class="qr-box">
+                <img class="qr-img" data-file="08_access_badge.pkpass" data-size="180" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;data=https%3A%2F%2Fquang-datalogic.github.io%2Fassets%2Fapple-vas-passes%2F08_access_badge.pkpass" alt="QR 08_access_badge.pkpass" width="180" height="180">
+              </div>
+              <p class="url-line"><a class="pass-link" data-file="08_access_badge.pkpass" href="08_access_badge.pkpass">https://quang-datalogic.github.io/assets/apple-vas-passes/08_access_badge.pkpass</a></p>
+              <a class="btn" href="08_access_badge.pkpass">Add 08_access_badge.pkpass to Apple Wallet</a>
+            </div>
+    </div>
+  </div>
+
+  <script>
+    function updateAllQr() {
+      const raw = document.getElementById('baseUrlInput').value.trim().replace(/\/+$/, '');
+      if (!raw) return;
+      document.querySelectorAll('.qr-img').forEach((img) => {
+        const file = img.getAttribute('data-file') || '';
+        const size = img.getAttribute('data-size') || '180';
+        const target = file ? `${raw}/${file}` : `${raw}/`;
+        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(target)}`;
+      });
+      document.querySelectorAll('.pass-link').forEach((a) => {
+        const file = a.getAttribute('data-file') || '';
+        const target = file ? `${raw}/${file}` : `${raw}/`;
+        a.textContent = target;
+      });
+    }
+  </script>
+</body>
+</html>
